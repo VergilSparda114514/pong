@@ -13,17 +13,18 @@ function love.load()
     BALL_SIZE = 50
     PADDLE_LENGTH = 300
     PADDLE_TURN_SPEED = 3
+    PADDDLE_PADDING = 3
 
     ball = Rect:new{ speed = math.hypot(WIDTH, HEIGHT), dx = 1, dy = 1 }
     ball:setPosition(WIDTH * 0.5, HEIGHT * 0.5)
     ball:setDimensions(BALL_SIZE, BALL_SIZE)
 
     leftPaddle = Rect:new{ speed = ball.speed, score = 0, velocity = 0 }
-    leftPaddle:setPosition(BALL_SIZE, (HEIGHT - PADDLE_LENGTH) * 0.5)
+    leftPaddle:setPosition(PADDDLE_PADDING * BALL_SIZE, (HEIGHT - PADDLE_LENGTH) * 0.5)
     leftPaddle:setDimensions(BALL_SIZE, PADDLE_LENGTH)
     
     rightPaddle = Rect:new{ speed = ball.speed, score = 0, velocity = 0 }
-    rightPaddle:setPosition(WIDTH - BALL_SIZE * 2, (HEIGHT - PADDLE_LENGTH) * 0.5)
+    rightPaddle:setPosition(WIDTH - BALL_SIZE * (PADDDLE_PADDING + 1), (HEIGHT - PADDLE_LENGTH) * 0.5)
     rightPaddle:setDimensions(BALL_SIZE, PADDLE_LENGTH)
 
     bounceSound = love.audio.newSource("sfx/bounce.wav", "static")
