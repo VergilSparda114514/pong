@@ -27,7 +27,6 @@ function love.load()
     rightPaddle:setDimensions(BALL_SIZE, PADDLE_LENGTH)
 
     bounceSound = love.audio.newSource("sfx/bounce.wav", "static")
-    scoreSound = love.audio.newSource("sfx/score.wav", "static")
 end
 
 function love.update(deltaTime)
@@ -40,12 +39,12 @@ function love.update(deltaTime)
         rightPaddle.score = rightPaddle.score + 1
         ball:setPosition(WIDTH * 0.5, HEIGHT * 0.5)
 
-        love.audio.play(scoreSound)
+        love.audio.play(love.audio.newSource("sfx/score.wav", "static"))
     elseif nx >= WIDTH - BALL_SIZE then
         leftPaddle.score = leftPaddle.score + 1
         ball:setPosition(WIDTH * 0.5, HEIGHT * 0.5)
 
-        love.audio.play(scoreSound)
+        love.audio.play(love.audio.newSource("sfx/score.wav", "static"))
     else
         ball.x = nx
     end
