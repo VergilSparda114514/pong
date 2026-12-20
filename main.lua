@@ -1,10 +1,7 @@
 require "src/Rect"
 require "src/Input"
 require "src/Text"
-
-function math.clamp(x, min, max)
-    return math.min(math.max(x, min), max)
-end
+require "src/Math"
 
 function love.load()
     love.window.setTitle("pong")
@@ -15,16 +12,17 @@ function love.load()
 
     BALL_SIZE = 50
     PADDLE_LENGTH = 300
+    PADDLE_TURN_SPEED = 3
 
-    ball = Rect:new{ speed = 1000, dx = 1, dy = 1 }
+    ball = Rect:new{ speed = math.hypot(WIDTH, HEIGHT), dx = 1, dy = 1 }
     ball:setPosition(WIDTH * 0.5, HEIGHT * 0.5)
     ball:setDimensions(BALL_SIZE, BALL_SIZE)
 
-    leftPaddle = Rect:new{ speed = ball.speed * 0.75, score = 0 }
+    leftPaddle = Rect:new{ speed = ball.speed, score = 0, velocity = 0 }
     leftPaddle:setPosition(BALL_SIZE, (HEIGHT - PADDLE_LENGTH) * 0.5)
     leftPaddle:setDimensions(BALL_SIZE, PADDLE_LENGTH)
     
-    rightPaddle = Rect:new{ speed = ball.speed * 0.75, score = 0 }
+    rightPaddle = Rect:new{ speed = ball.speed, score = 0, velocity = 0 }
     rightPaddle:setPosition(WIDTH - BALL_SIZE * 2, (HEIGHT - PADDLE_LENGTH) * 0.5)
     rightPaddle:setDimensions(BALL_SIZE, PADDLE_LENGTH)
 
@@ -33,8 +31,10 @@ function love.load()
 end
 
 function love.update(deltaTime)
-    local nx = ball.x + ball.dx * ball.speed * deltaTime
-    local ny = ball.y + ball.dy * ball.speed * deltaTime
+    local normalized = math.hypot(ball.dx, ball.dy)
+
+    local nx = ball.x + ball.dx / normalized * ball.speed * deltaTime
+    local ny = ball.y + ball.dy / normalized * ball.speed * deltaTime
 
     if nx < 0 then
         rightPaddle.score = rightPaddle.score + 1
@@ -60,20 +60,25 @@ function love.update(deltaTime)
 
     if AABBIntersection(ball, leftPaddle) then
         ball.dx = 1
+        if leftPaddle.velocity ~= 0 then ball.dy = math.max(math.abs(leftPaddle.velocity), 0.25) * math.sign(leftPaddle.velocity) end
 
         love.audio.play(bounceSound)
     elseif AABBIntersection(ball, rightPaddle) then
         ball.dx = -1
+        if rightPaddle.velocity ~= 0 then ball.dy = math.max(math.abs(rightPaddle.velocity), 0.25) * math.sign(rightPaddle.velocity) end
 
         love.audio.play(bounceSound)
     end
 
     leftPaddle.y = math.clamp(leftPaddle.y + getAxis("w", "s") * leftPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
+    leftPaddle.velocity = math.lerp(leftPaddle.velocity, getAxis("w", "s"), deltaTime * PADDLE_TURN_SPEED)
+    
     rightPaddle.y = math.clamp(rightPaddle.y + getAxis("up", "down") * rightPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
+    rightPaddle.velocity = math.lerp(rightPaddle.velocity, getAxis("up", "down"), deltaTime * PADDLE_TURN_SPEED)
 end
 
 function love.draw()
-    love.graphics.clear(0x18/255, 0x18/255, 0x18/255, 1)
+    love.graphics.clear(0x18 / 255, 0x18 / 255, 0x18 / 255, 1)
 
     NET_SEGMENT_COUNT = 51
     NET_SEGMENT_WIDTH = 5
