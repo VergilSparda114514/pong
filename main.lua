@@ -70,11 +70,14 @@ function love.update(deltaTime)
         love.audio.play(bounceSound)
     end
 
-    leftPaddle.y = math.clamp(leftPaddle.y + getAxis("w", "s") * leftPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
-    leftPaddle.velocity = math.lerp(leftPaddle.velocity, getAxis("w", "s"), deltaTime * PADDLE_TURN_SPEED)
+    local left = getAxis("w", "s")
+    local right = getAxis("up", "down")
+
+    leftPaddle.y = math.clamp(leftPaddle.y + left  * leftPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
+    if left ~= 0 then leftPaddle.velocity = math.lerp(leftPaddle.velocity, left, deltaTime * PADDLE_TURN_SPEED) else leftPaddle.velocity = 0 end
     
-    rightPaddle.y = math.clamp(rightPaddle.y + getAxis("up", "down") * rightPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
-    rightPaddle.velocity = math.lerp(rightPaddle.velocity, getAxis("up", "down"), deltaTime * PADDLE_TURN_SPEED)
+    rightPaddle.y = math.clamp(rightPaddle.y + right * rightPaddle.speed * deltaTime, 0, HEIGHT - PADDLE_LENGTH)
+    if right ~= 0 then rightPaddle.velocity = math.lerp(rightPaddle.velocity, right, deltaTime * PADDLE_TURN_SPEED) else rightPaddle.velocity = 0 end
 end
 
 function love.draw()
