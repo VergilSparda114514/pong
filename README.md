@@ -1,21 +1,17 @@
 # Pong
 
 A basic Pong clone made in Love2D \& Lua
+![Game](screenshots/game.png)
 
 ## Requirements
 
-* [Love2D](https://love2d.org/)
+* [LÖVE](https://love2d.org/)
 
-# Getting started
+# Getting Started
 
-To clone and run this project, execute the following commands in your system's terminal:
+```console
+$ git clone https://github.com/VergilSparda114514/pong.git
+$ love pong
 ```
-git clone https://github.com/VergilSparda114514/pong.git
-love pong
-```
-
-## Screenshots
-
-![Game](screenshots/game.png)
 
 
