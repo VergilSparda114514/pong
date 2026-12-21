@@ -5,13 +5,13 @@ require "src/Math"
 
 function love.load()
     love.window.setTitle("pong")
-    love.window.setMode(2560, 1440)
+    love.window.setMode(1980, 1080)
 
     WIDTH = love.graphics.getWidth()
     HEIGHT = love.graphics.getHeight()
 
-    BALL_SIZE = 50
-    PADDLE_LENGTH = 300
+    BALL_SIZE = math.ceil(WIDTH * 0.02)
+    PADDLE_LENGTH = BALL_SIZE * 6
     PADDLE_TURN_SPEED = 3
     PADDDLE_PADDING = 3
 
@@ -99,7 +99,7 @@ function love.draw()
     drawRect(rightPaddle)
     drawRect(ball)
 
-    FONT_SIZE = 30
+    FONT_SIZE = BALL_SIZE * 0.6
 
     drawNumber(leftPaddle.score, WIDTH * 0.5 - 2 * (tostring(leftPaddle.score):len() + 1) * BALL_SIZE, BALL_SIZE, FONT_SIZE)
     drawNumber(rightPaddle.score, WIDTH * 0.5 + 2 * BALL_SIZE, BALL_SIZE, FONT_SIZE)
